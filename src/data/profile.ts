@@ -1,0 +1,170 @@
+import type { Profile } from "./types";
+
+export const profile: Profile = {
+  name: "Hafsa Ibrahim",
+  firstName: "Hafsa",
+  role: "AI Engineer",
+  location: "Karachi, Pakistan",
+  timezone: "PKT",
+  status: "Focused on Forward Deployed Engineering",
+  hero: {
+    greeting: "Hey, I’m",
+    intro: {
+      before: "I build ",
+      highlight: "AI agents, automations",
+      after:
+        " and the full-stack apps around them, then ship them with the people who use them.",
+    },
+    subcopy:
+      "Tool-calling agents, MCP servers, human-in-the-loop approval gates and multi-channel support automation.",
+    tags: [
+      { label: "Agentic AI", color: "coral", rotate: -9 },
+      { label: "MCP tools", color: "yellow", rotate: 7 },
+      { label: "Automation", color: "mint", rotate: -4 },
+      { label: "Full-stack", color: "sky", rotate: 5 },
+    ],
+  },
+  about: {
+    heading: "A bit about me",
+    paragraphs: [
+      "I’m an AI Engineer and BSc graduate building AI-powered applications, agentic workflows, full-stack systems and business automation. My hands-on work spans AI agents, loop engineering, reusable skills and connectors, tool execution and human-in-the-loop approval gates.",
+      "I picked up practical CRM automation in an AI Automation Engineer internship, and two years of teaching taught me to explain complex tech simply, which helps a lot when you sit next to the people using what you build.",
+    ],
+    chips: [
+      { label: "AI agents", color: "yellow" },
+      { label: "MCP", color: "lilac" },
+      { label: "Human-in-the-loop", color: "mint" },
+      { label: "Next.js + FastAPI", color: "sky" },
+      { label: "n8n · GHL", color: "pink" },
+      { label: "Docker · Kubernetes", color: "peach" },
+    ],
+    nowLine: "now: learning Forward Deployed Engineering & building Tixly.",
+    photo: {
+      // TODO(Hafsa): add public/images/hafsa.jpg, then set src to "/images/hafsa.jpg"
+      src: "",
+      alt: "Hafsa Ibrahim",
+      caption: "me, approving an agent’s plan",
+    },
+  },
+  stats: [
+    {
+      value: "3",
+      label: "hackathon builds: agents, HITL automation and MCP",
+      color: "yellow",
+      rotate: 2,
+    },
+    {
+      value: "2 YRS",
+      label: "teaching Computer Science & Chemistry",
+      color: "pink",
+      rotate: -2,
+    },
+    {
+      value: "COHORT 4",
+      label: "Harvard Aspire Leaders Program, completed",
+      color: "mint",
+      rotate: 1.5,
+    },
+  ],
+  howIWork: {
+    title: ["How I", "work"],
+    note: "the forward deployed loop ↻",
+    steps: [
+      {
+        number: "01",
+        title: "Understand the real problem",
+        body: "Sit with the people who have it. Map the workflow, the edge cases and where a human must stay in the loop.",
+        background: "note-yellow",
+        tape: "pink",
+        numberColor: "coral",
+        rotate: -2,
+      },
+      {
+        number: "02",
+        title: "Build the working solution",
+        body: "Agents with real tools, MCP connectors, APIs and a clean UI, with approval gates and audit logs built in.",
+        background: "note-green",
+        tape: "sky",
+        numberColor: "green",
+        rotate: 1.5,
+      },
+      {
+        number: "03",
+        title: "Ship it with the people",
+        body: "Containerise, deploy and hand it over, then keep iterating with the people who actually use it.",
+        background: "note-lilac",
+        tape: "yellow",
+        numberColor: "violet",
+        rotate: -1,
+      },
+    ],
+  },
+  services: [
+    {
+      id: "agents-mcp",
+      title: "AI agents & MCP",
+      body: "Tool-calling agents with the OpenAI Agents SDK and Claude, plus MCP servers that plug them into real systems.",
+      color: "lilac",
+      icon: "agents",
+      rotate: -1,
+    },
+    {
+      id: "human-in-the-loop",
+      title: "Human-in-the-loop",
+      body: "Approval gates, dry-run modes, execution logs and audit trails so a person stays in control.",
+      color: "note-yellow",
+      icon: "hitl",
+      rotate: 1,
+    },
+    {
+      id: "support-crm",
+      title: "Support & CRM automation",
+      body: "Multi-channel support agents, n8n flows and GoHighLevel lead capture and follow-up.",
+      color: "mint",
+      icon: "automation",
+      rotate: -1.5,
+    },
+    {
+      id: "fullstack",
+      title: "Full-stack AI apps",
+      body: "Next.js and React frontends on FastAPI backends, with auth, Postgres and RAG.",
+      color: "sky",
+      icon: "fullstack",
+      rotate: 1,
+    },
+    {
+      id: "cloud",
+      title: "Cloud-native deploys",
+      body: "Docker, Kubernetes and Helm, shipped to Vercel and Cloudflare Workers.",
+      color: "peach",
+      icon: "cloud",
+      rotate: -1,
+    },
+  ],
+  tools: [
+    "OpenAI Agents SDK",
+    "Claude API",
+    "MCP",
+    "FastAPI",
+    "Next.js",
+    "n8n",
+    "GoHighLevel",
+    "Kafka",
+    "PostgreSQL",
+    "Neon",
+    "Qdrant",
+    "Docker",
+    "Kubernetes",
+    "Cloudflare Workers",
+  ],
+  workspacePhoto: {
+    // TODO(Hafsa): add a workspace photo in public/images/ and set src
+    src: "",
+    alt: "Hafsa’s workspace",
+    caption: "where the agents get built",
+  },
+  footer: {
+    copyrightYear: 2026,
+    tagline: "built in Karachi with agents, automation & lots of chai",
+  },
+};

@@ -3,6 +3,7 @@
 
 You are helping Hafsa Ibrahim (AI Engineer, Karachi) build her personal portfolio.
 Read this file and `docs/DESIGN_SPEC.md` before every task.
+Read docs/PLAN.md before every phase.
 
 ## Golden rules
 1. **Work one phase at a time.** Only do the phase the user asks for. Do not jump ahead or "also quickly add" other sections.

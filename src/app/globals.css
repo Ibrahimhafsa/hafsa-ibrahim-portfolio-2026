@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* brand colors (spec) */
+  --color-ink: #141414;
+  --color-paper: #FBF9F4;
+  --color-paper-line: #ECE5D6;
+  --color-card: #F6F3EC;
+  --color-yellow: #FFC72C;
+  --color-coral: #FF6B4A;
+  --color-green: #2FB36B;
+  --color-mint: #8EE3A8;
+  --color-sky: #9CC8FF;
+  --color-pink: #FF9EC7;
+  --color-lilac: #C9B6FF;
+  --color-peach: #FFB98A;
+  --color-muted: #45413A;
+  --color-body: #2E2B26;
+  --color-green-dark: #1F7A47;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* extra colors used in the reference design */
+  --color-note-yellow: #FFF2B8;
+  --color-note-green: #DFF7E7;
+  --color-note-lilac: #EDE5FF;
+  --color-sketch-blue: #E3EEFF;
+  --color-ink-blue: #1F5FB8;
+  --color-link-hover: #C2361A;
+  --color-violet: #8B6CF0;
+  --color-photo-bg: #EFEADF;
+  --color-photo-border: #A39B8A;
+  --color-photo-text: #5C564B;
+  --color-dash: #8A8273;
+  --color-skeleton: #CFC8B8;
+  --color-panel: #F1EDE3;
+  --color-footer-line: #3A3730;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* hard shadows */
+  --shadow-hard-sm: 2px 3px 0 #141414;
+  --shadow-hard-md: 3px 4px 0 #141414;
+  --shadow-hard: 4px 4px 0 #141414;
+  --shadow-hard-lg: 6px 6px 0 #141414;
+  --shadow-hard-xl: 8px 8px 0 #141414;
+  --shadow-polaroid: 4px 8px 18px rgb(20 20 20 / 0.18);
+
+  /* animations */
+  --animate-float: floaty 4.5s ease-in-out infinite;
+  --animate-wiggle: wig 3.2s ease-in-out infinite;
+  --animate-marquee: marq 34s linear infinite;
+  --animate-blink: blink 1.4s ease-in-out infinite;
+  --animate-bob: bob 0.5s ease-in-out infinite;
+
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(var(--r, 0deg));
+    }
+  }
+  @keyframes wig {
+    0%,
+    100% {
+      transform: rotate(-7deg);
+    }
+    50% {
+      transform: rotate(7deg);
+    }
+  }
+  @keyframes marq {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
   }
 }
 
+@theme inline {
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* white outline + soft shadow used on every sticker SVG */
+@utility sticker {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(3px 5px 0 rgb(20 20 20 / 0.18));
+}
+
+@utility hazard {
+  background: repeating-linear-gradient(
+    45deg,
+    #141414 0 14px,
+    #ffc72c 14px 28px
+  );
+}
+
+@utility hazard-inverse {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffc72c 0 14px,
+    #141414 14px 28px
+  );
+}
+
+@utility lined-paper {
+  background-color: #fbf9f4;
+  background-image: linear-gradient(#ece5d6 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+
+@utility heading-shadow-yellow {
+  text-shadow: 6px 6px 0 #ffc72c;
+}
+
+@utility heading-shadow-pink {
+  text-shadow: 4px 4px 0 #ff9ec7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* clip, not hidden: hidden would break position: sticky (Selected Work) */
+  overflow-x: clip;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-wiggle,
+  .animate-marquee,
+  .animate-blink,
+  .animate-bob {
+    animation: none !important;
+  }
 }
