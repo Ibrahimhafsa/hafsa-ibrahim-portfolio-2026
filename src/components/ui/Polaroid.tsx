@@ -65,7 +65,7 @@ export function Polaroid({
           {placeholder}
         </div>
       )}
-      <figcaption className="absolute inset-x-0 bottom-2 text-center font-hand text-[22px] font-bold">
+      <figcaption className="absolute inset-x-0 bottom-2 text-center font-hand text-[19px] font-bold md:text-[22px]">
         {photo.caption}
       </figcaption>
     </figure>

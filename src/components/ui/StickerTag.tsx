@@ -8,6 +8,8 @@ interface StickerTagProps {
   rotate?: number;
   /** hand = Caveat sticker tag; badge = small uppercase Inter badge. */
   variant?: "hand" | "badge";
+  /** sm = compact version used on mobile (hand: 18px, badge: 12px). */
+  size?: "md" | "sm";
   className?: string;
 }
 
@@ -16,6 +18,7 @@ export function StickerTag({
   color,
   rotate = 0,
   variant = "hand",
+  size = "md",
   className,
 }: StickerTagProps) {
   return (
@@ -24,8 +27,12 @@ export function StickerTag({
         "inline-block whitespace-nowrap border-2 border-ink shadow-hard-sm",
         bgClass[color],
         variant === "hand"
-          ? "rounded-lg px-3 py-1.5 font-hand text-[22px] font-bold leading-tight"
-          : "rounded-md px-3 py-1 text-[13px] font-extrabold uppercase tracking-wider",
+          ? size === "sm"
+            ? "rounded-md px-[9px] py-[3px] font-hand text-lg font-bold leading-tight"
+            : "rounded-lg px-3 py-1.5 font-hand text-[22px] font-bold leading-tight"
+          : size === "sm"
+            ? "rounded-md px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider"
+            : "rounded-md px-3 py-1 text-[13px] font-extrabold uppercase tracking-wider",
         className,
       )}
       style={{ transform: `rotate(${rotate}deg)` }}

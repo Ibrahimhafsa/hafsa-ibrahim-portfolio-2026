@@ -1,10 +1,19 @@
-// Phase 2 placeholder. Sections are composed here from Phase 3 onward.
+import { Navbar } from "@/components/layout/Navbar";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { HowIWork } from "@/components/sections/HowIWork";
+import { ToolsMarquee } from "@/components/sections/ToolsMarquee";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <h1 className="heading-shadow-yellow font-display text-7xl uppercase">
-        Hafsa
-      </h1>
-    </main>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <HowIWork />
+        <ToolsMarquee />
+      </main>
+    </>
   );
 }
