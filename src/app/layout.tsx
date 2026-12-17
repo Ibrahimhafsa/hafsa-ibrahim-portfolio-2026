@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Caveat, Inter } from "next/font/google";
 import "./globals.css";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 
 const anton = Anton({
   weight: "400",
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="lined-paper min-h-screen font-sans text-ink antialiased">
         {children}
+        <ChatWidget />
       </body>
     </html>
   );
