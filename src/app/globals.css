@@ -138,6 +138,9 @@
   text-shadow: 4px 4px 0 #ff9ec7;
 }
 
+/* Windows at least this tall can fit the pinned Selected Work stage (900px design height x 0.72 minimum scale). */
+@custom-variant tall (@media (min-height: 650px));
+
 html {
   scroll-behavior: smooth;
 }

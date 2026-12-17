@@ -361,7 +361,7 @@ Not adding: Zod (a ~15-line manual validator is enough), `clsx`/`tailwind-merge`
 2. Use the `motion` package (`motion/react`).
 3. Extra reference colors are added as tokens.
 4. Desktop copy everywhere. Mobile only: keep the "01 / 05" counter and the "swipe to flip the pages →" hint. No labels on desktop.
-5. Stage fits `100svh` by scaling, never below 0.75. Below that, switch to the carousel layout.
+5. Stage design height is about 900px (not 1000px) and fits `100svh` by scaling, never below 0.72. Below that (window shorter than about 650px) the carousel layout is used instead. Test sizes: 1366×657, 1280×800, 1440×1000.
 6. Contact form = mailto link built from `contact.email`. While email is empty, hide the whole "Drop a message" card. Every contact button/link (including both Résumé buttons) is hidden while its value is empty.
 7. In-memory rate limiting is fine.
 8. Model only from `OPENAI_MODEL`; "not configured" state if missing. 500 chars, last 10 messages, 20 requests per IP per 10 minutes.

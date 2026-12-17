@@ -1,17 +1,18 @@
 import { FinishFlag } from "@/components/stickers/FinishFlag";
 import { Robot } from "@/components/stickers/Robot";
-import { ROAD_PATH_D, ROAD_VIEWBOX, angleAt, pointAt } from "@/lib/road-path";
+import {
+  ROAD_PATH_D,
+  ROAD_VIEWBOX,
+  ROBOT_FINISH_U,
+  ROBOT_START_U,
+  angleAt,
+  pointAt,
+} from "@/lib/road-path";
 
-interface RoadProps {
-  /** Robot position along the road, 0..1. Static in Phase 4. */
-  robotU?: number;
-}
-
-/** The two-stroke road, the checkered flag and a parked robot. Decorative only. */
-export function Road({ robotU = 0.02 }: RoadProps) {
-  const [x, y] = pointAt(robotU);
+/** The two-stroke road and the checkered flag. Must sit inside a `relative h-[120px]` box. */
+export function RoadSvg() {
   return (
-    <div aria-hidden="true" className="relative h-[120px]">
+    <>
       <svg
         className="absolute inset-0 h-[120px] w-full overflow-visible"
         viewBox={`0 0 ${ROAD_VIEWBOX.width} ${ROAD_VIEWBOX.height}`}
@@ -28,16 +29,32 @@ export function Road({ robotU = 0.02 }: RoadProps) {
         />
       </svg>
       <FinishFlag className="absolute -top-[30px] left-[calc(93%-6px)] hidden md:block" />
-      <div
-        className="absolute -ml-[30px] h-16 w-[60px] origin-[50%_100%]"
-        style={{
-          left: `${x / 14.4}%`,
-          top: `${y - 64}px`,
-          transform: `rotate(${angleAt(robotU)}deg)`,
-        }}
-      >
-        <Robot variant="road" width={60} height={64} className="sticker animate-bob" />
-      </div>
+    </>
+  );
+}
+
+function ParkedRobot({ u, className }: { u: number; className?: string }) {
+  const [x, y] = pointAt(u);
+  return (
+    <div
+      className={`absolute -ml-[30px] h-16 w-[60px] origin-[50%_100%] ${className ?? ""}`}
+      style={{ left: `${x / 14.4}%`, top: `${y - 64}px`, transform: `rotate(${angleAt(u)}deg)` }}
+    >
+      <Robot variant="road" width={60} height={64} className="sticker animate-bob" />
+    </div>
+  );
+}
+
+/**
+ * Static road for the carousel layout (mobile, short windows, reduced motion).
+ * The robot waits at the start, or at the finish when the user prefers reduced motion.
+ */
+export function Road() {
+  return (
+    <div aria-hidden="true" className="relative h-[120px]">
+      <RoadSvg />
+      <ParkedRobot u={ROBOT_START_U} className="motion-reduce:hidden" />
+      <ParkedRobot u={ROBOT_FINISH_U} className="hidden motion-reduce:block" />
     </div>
   );
 }
