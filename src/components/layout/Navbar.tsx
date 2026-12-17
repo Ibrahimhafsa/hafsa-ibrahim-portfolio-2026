@@ -4,8 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useScrollSpy } from "@/lib/use-scroll-spy";
 
-// Work, Experience and Skills sections arrive in later phases; clicking those
-// links before then is a harmless hash change (no matching element).
 const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
